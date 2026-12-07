@@ -1,0 +1,28 @@
+#MODEL WITH INTERACTION BETWEEN CATEGORICAL VARIABLE AND PREDICTOR VARIABLE
+
+# Get the dataset.
+input <- mtcars
+
+# Create the regression model.
+result <- aov(mpg~hp*am,data = input)
+print(summary(result))
+
+#MODEL WITHOUT INTERACTION BETWEEN CATEGORICAL VARIABLE AND PREDICTOR VARIABLE
+
+# Get the dataset.
+input <- mtcars
+
+# Create the regression model.
+result <- aov(mpg~hp+am,data = input)
+print(summary(result))
+
+#Comparing Two Models
+# Get the dataset.
+input <- mtcars
+
+# Create the regression models.
+result1 <- aov(mpg~hp*am,data = input)
+result2 <- aov(mpg~hp+am,data = input)
+
+# Compare the two models.
+print(anova(result1,result2))
